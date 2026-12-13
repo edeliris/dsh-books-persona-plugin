@@ -7,11 +7,15 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
 const outDir = path.join(root, 'docs')
 const useGit = process.env.MARKET_SOURCE === 'git'
+const commit = useGit
+  ? (process.env.MARKET_COMMIT
+    || execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim())
+  : null
 const source = useGit
   ? {
       type: 'git',
       url: 'https://github.com/edeliris/dsh-books-persona-plugin',
-      commit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
+      commit,
     }
   : { type: 'npm' }
 

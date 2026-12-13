@@ -24,9 +24,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1797172184,
+          "publishTimestamp": 1797172295,
           "source": {
-            "type": "npm"
+            "type": "git",
+            "url": "https://github.com/edeliris/dsh-books-persona-plugin",
+            "commit": "5b3581fcf108413ddd3154dc8ab8ddddc443ec72"
           },
           "engines": {
             "dsh": ">=0.3.0-rc.1 <0.4.0"
