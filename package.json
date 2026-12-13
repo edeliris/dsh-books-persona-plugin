@@ -1,0 +1,56 @@
+{
+  "name": "dsh-books-persona",
+  "version": "0.1.0",
+  "description": "Books preset for DeepSeek Harness: Chinese EPUB/Kindle typesetting and scanned-book OCR pipeline.",
+  "type": "module",
+  "main": "lib/skills.js",
+  "exports": {
+    ".": "./lib/skills.js",
+    "./skills": "./lib/skills.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "lib",
+    "skills",
+    "rules",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  },
+  "scripts": {
+    "market": "node scripts/build-market-index.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "epub",
+    "kindle",
+    "azw3",
+    "ocr",
+    "chinese",
+    "typesetting"
+  ],
+  "author": "edeliris",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edeliris/dsh-books-persona-plugin.git"
+  },
+  "homepage": "https://github.com/edeliris/dsh-books-persona-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/edeliris/dsh-books-persona-plugin/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  }
+}

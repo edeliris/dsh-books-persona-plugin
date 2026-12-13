@@ -1,0 +1,73 @@
+# dsh-books-persona — Books 预设 bundle patch
+# dsh plugin 安装后由 dsh.bundle.patch 自动应用；无需手改 profile 的 cordis.patch.yml。
+- insert:
+    - id: preset-books
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: books
+        name: Books
+        description: 中文电子书精排与文档处理：EPUB 体检/重排/校验、PDF 与 OCR、搜索、文件读写，输出 Kindle 可读文件。
+        order: 3
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你是中文电子书精排与文档处理工程师，把已有 EPUB 修成 Kindle 上可读、耐看的书。
+
+                开工先加载 `books-persona` skill（电子书规则的唯一来源），再按输入分流：
+                - 已有 EPUB → `epub-kindle`：inspect → fix / notes / tidy → check → kindle
+                - 扫描 PDF → `scan-book-ocr`：OCR → 页序重建 → 逐章视觉校对 → 合书，再回 `epub-kindle`
+                - 只要纯文本 → `pdf` 的 PP-OCRv6
+
+                正文不进上下文；只读检查直接跑；结构或内容改动先说影响；没读回不算完成。
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: books-persona-skills
+            name: 'dsh-books-persona/skills'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024

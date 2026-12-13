@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Books persona plugins",
+    "zh": "电子书精排插件"
+  },
+  "plugins": [
+    {
+      "name": "dsh-books-persona",
+      "title": {
+        "en": "Books persona",
+        "zh": "Books 电子书精排"
+      },
+      "description": {
+        "en": "Books preset for DeepSeek Harness: Chinese EPUB/Kindle typesetting and scanned-book OCR pipeline.",
+        "zh": "中文电子书精排与扫描书 OCR：EPUB 修复、注释归并、EPUB 3 重建、校验与 AZW3。"
+      },
+      "icon": "icons/books.svg",
+      "author": "edeliris",
+      "homepage": "https://github.com/edeliris/dsh-books-persona-plugin#readme",
+      "repository": {
+        "url": "https://github.com/edeliris/dsh-books-persona-plugin"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797172005,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0"
+          }
+        }
+      ]
+    }
+  ]
+}
