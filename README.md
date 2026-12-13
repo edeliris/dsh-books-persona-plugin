@@ -43,11 +43,11 @@ npm publish
 
 ## 市场索引
 
-`market/index.json` 是可直接托管的插件索引，`market/icons/books.svg` 是图标。
+`docs/index.json` 是可直接托管的插件索引，`docs/icons/books.svg` 是图标。
 
 在源码仓库里运行 `npm run market`，会按 `package.json` 重新生成索引。
 
-把 `market/` 放到任意 HTTPS 静态主机（GitHub Pages、对象存储等），在 DSH 的 **插件 → 发现 → 添加索引源** 填入 `index.json` 的 URL。
+把 `docs/` 放到任意 HTTPS 静态主机（GitHub Pages、对象存储等），在 DSH 的 **插件 → 发现 → 添加索引源** 填入 `index.json` 的 URL。GitHub Pages 的源目录选 `/docs` 即可。
 
 本仓库的索引地址：
 

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
-const outDir = path.join(root, 'market')
+const outDir = path.join(root, 'docs')
 
 const index = {
   format: 1,
