@@ -49,6 +49,12 @@ npm publish
 
 把 `market/` 放到任意 HTTPS 静态主机（GitHub Pages、对象存储等），在 DSH 的 **插件 → 发现 → 添加索引源** 填入 `index.json` 的 URL。
 
+本仓库的索引地址：
+
+```
+https://edeliris.github.io/dsh-books-persona-plugin/index.json
+```
+
 ## 许可
 
 MIT。插件只包含工具与规则，不包含任何书籍正文。
