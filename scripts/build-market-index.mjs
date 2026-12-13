@@ -1,10 +1,19 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
 const outDir = path.join(root, 'docs')
+const useGit = process.env.MARKET_SOURCE === 'git'
+const source = useGit
+  ? {
+      type: 'git',
+      url: 'https://github.com/edeliris/dsh-books-persona-plugin',
+      commit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
+    }
+  : { type: 'npm' }
 
 const index = {
   format: 1,
@@ -25,7 +34,7 @@ const index = {
         {
           version: pkg.version,
           publishTimestamp: Math.floor(Date.now() / 1000),
-          source: { type: 'npm' },
+          source,
           engines: { dsh: pkg.engines.dsh },
         },
       ],

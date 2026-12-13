@@ -47,6 +47,9 @@ npm publish
 
 在源码仓库里运行 `npm run market`，会按 `package.json` 重新生成索引。
 
+- 默认生成 npm 源。
+- `MARKET_SOURCE=git npm run market` 生成指向当前 `HEAD` 提交的 git 源；npm 发布前也能直接安装。
+
 把 `docs/` 放到任意 HTTPS 静态主机（GitHub Pages、对象存储等），在 DSH 的 **插件 → 发现 → 添加索引源** 填入 `index.json` 的 URL。GitHub Pages 的源目录选 `/docs` 即可。
 
 本仓库的索引地址：
