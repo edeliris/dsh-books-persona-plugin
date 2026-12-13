@@ -18,6 +18,12 @@ DeepSeek Harness 的 **Books** 预设插件：中文电子书精排（EPUB → K
 dsh plugin --profile <profile> add dsh-books-persona
 ```
 
+npm 尚未发布时，可直接从 git 安装：
+
+```sh
+dsh plugin --profile <profile> add git+https://github.com/edeliris/dsh-books-persona-plugin.git
+```
+
 或从 tarball 安装：
 
 ```sh
